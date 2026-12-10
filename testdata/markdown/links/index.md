@@ -8,6 +8,7 @@ page unchanged.
 
 - [Sibling page (`sibling.md`)](sibling.md)
 - [Nested page (`nested/deep.md`)](nested/deep.md)
+- [Mermaid diagram (`diagram.mmd`)](diagram.mmd)
 
 ## Renderable, but no traversal needed
 

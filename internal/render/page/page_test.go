@@ -60,6 +60,21 @@ func TestBuildPage_IncludesHljsForCodeFence(t *testing.T) {
 	}
 }
 
+// A live reload only swaps #content, so a diagram added later needs mermaid already on the page.
+func TestBuildPage_ServeModeLoadsMermaidWithoutFence(t *testing.T) {
+	page := BuildPage(PageOptions{Body: "<p>no diagram yet</p>", Theme: "dark", WSPort: 8765})
+	if !strings.Contains(page, "mermaid.initialize({startOnLoad:false") {
+		t.Errorf("serve-mode page should load mermaid even without a fence")
+	}
+}
+
+func TestBuildPage_StaticModeOmitsMermaidWithoutFence(t *testing.T) {
+	page := BuildPage(PageOptions{Body: "<p>no diagram</p>", Theme: "dark"})
+	if strings.Contains(page, "mermaid.initialize(") {
+		t.Errorf("static page without a fence should omit mermaid")
+	}
+}
+
 func TestBuildPage_NoWS(t *testing.T) {
 	page := BuildPage(PageOptions{Body: "<p>x</p>", Theme: "dark"})
 	if strings.Contains(page, "new WebSocket") {

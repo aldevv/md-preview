@@ -378,9 +378,20 @@ func RenderBody(path string) (string, error) {
 		}
 		return `<div class="pandoc-block">` + rendered + `</div>`, nil
 	}
+	if isMermaidExt(path) {
+		return `<pre class="mermaid" data-line="1">` + gohtml.EscapeString(string(content)) + `</pre>`, nil
+	}
 	sourceDir := filepath.Dir(path)
 	stripped := stripFrontmatter(string(content))
 	return renderHTML([]byte(stripped), sourceDir), nil
+}
+
+func isMermaidExt(path string) bool {
+	switch strings.ToLower(filepath.Ext(path)) {
+	case ".mmd", ".mermaid":
+		return true
+	}
+	return false
 }
 
 // RenderBytes is the in-memory variant. Fenced LaTeX's \input{}

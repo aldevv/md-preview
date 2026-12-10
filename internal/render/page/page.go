@@ -417,6 +417,7 @@ ws.onmessage = (e) => {
                 doc.querySelector('#content').innerHTML;
             if (typeof hljs !== 'undefined') hljs.highlightAll();
             mdpRenderMath();
+            if (typeof mermaid !== 'undefined') mermaid.run();
             if (typeof mdpAttachCopyButtons === 'function') mdpAttachCopyButtons();
             cacheEls();
             if (typeof window.mdpSearchClear === 'function') window.mdpSearchClear();
@@ -890,8 +891,13 @@ func BuildPage(opts PageOptions) string {
 		katexJSOut = katexScript
 		katexAutoRenderJSOut = katexAutoRenderScript
 	}
+	// WS reload only swaps #content innerHTML, so scripts can't be
+	// injected post-load; load mermaid eagerly in serve mode.
 	mermaidJSOut, mermaidInit := "", ""
-	if hasMermaid(body) {
+	if wsPort > 0 {
+		mermaidJSOut = mermaidScript
+		mermaidInit = `mermaid.initialize({startOnLoad:false,theme:'` + mermaidTheme(theme) + `'});mermaid.run();`
+	} else if hasMermaid(body) {
 		mermaidJSOut = mermaidScript
 		mermaidInit = `mermaid.initialize({startOnLoad:true,theme:'` + mermaidTheme(theme) + `'});`
 	}

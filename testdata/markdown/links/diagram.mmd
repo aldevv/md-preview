@@ -1,0 +1,6 @@
+flowchart TD
+    A[Start] --> B{Is mdp running?}
+    B -->|yes| C[Render .mmd]
+    B -->|no| D[Run mdp diagram.mmd]
+    C --> E[Show SVG]
+    D --> C

@@ -407,7 +407,7 @@ func rewriteOneStaticHref(href, srcDir, rootDir string, rendered map[string]stri
 
 func IsWalkableExt(path string) bool {
 	switch strings.ToLower(filepath.Ext(path)) {
-	case ".md", ".markdown":
+	case ".md", ".markdown", ".mmd", ".mermaid":
 		return true
 	}
 	return pandoc.InputFormat(path) != ""

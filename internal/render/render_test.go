@@ -415,6 +415,25 @@ func TestRenderBody_File(t *testing.T) {
 	}
 }
 
+func TestRenderBody_MmdFile(t *testing.T) {
+	tmp := t.TempDir()
+	path := filepath.Join(tmp, "diagram.mmd")
+	src := "flowchart TD\n    A-->B\n"
+	if err := os.WriteFile(path, []byte(src), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	body, err := RenderBody(path)
+	if err != nil {
+		t.Fatalf("RenderBody: %v", err)
+	}
+	if !strings.Contains(body, `<pre class="mermaid"`) {
+		t.Errorf("expected pre.mermaid wrapper, got: %q", body)
+	}
+	if !strings.Contains(body, "flowchart TD") || !strings.Contains(body, "A--&gt;B") {
+		t.Errorf("expected escaped raw mermaid source preserved, got: %q", body)
+	}
+}
+
 func TestRenderBody_MissingFile(t *testing.T) {
 	body, err := RenderBody(filepath.Join(t.TempDir(), "does-not-exist.md"))
 	if err == nil {

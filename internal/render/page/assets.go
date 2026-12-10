@@ -8,8 +8,8 @@ import _ "embed"
 // self-contained for both `mdp serve` (HTTP) and `mdp <file>`
 // (file://) modes. KaTeX's CSS bakes its woff2 fonts in as base64 so
 // the file:// path renders math without missing-glyph boxes. mermaid
-// only loads when a ```mermaid fence is present (gated by hasMermaid
-// in page.go).
+// always loads in serve mode; otherwise only when a ```mermaid fence
+// is present (gated by hasMermaid in page.go).
 
 //go:embed assets/highlight.min.js
 var hljsScript string
