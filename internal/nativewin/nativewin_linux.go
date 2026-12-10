@@ -170,7 +170,7 @@ func filterWebKitStderr() (restore func()) {
 		_ = syscall.Close(origFD)
 		return func() {}
 	}
-	if err := syscall.Dup2(int(w.Fd()), 2); err != nil {
+	if err := syscall.Dup3(int(w.Fd()), 2, 0); err != nil {
 		_ = r.Close()
 		_ = w.Close()
 		_ = syscall.Close(origFD)
@@ -192,7 +192,7 @@ func filterWebKitStderr() (restore func()) {
 		}
 	}()
 	return func() {
-		_ = syscall.Dup2(origFD, 2)
+		_ = syscall.Dup3(origFD, 2, 0)
 		_ = syscall.Close(origFD)
 		_ = r.Close()
 		<-done
