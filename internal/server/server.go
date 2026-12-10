@@ -106,14 +106,20 @@ func (s *state) handleIndex(w http.ResponseWriter, r *http.Request) {
 	keys := s.keys
 	file := s.file
 	fileDir := s.fileDir
+	fileDirResolved := s.fileDirResolved
 	extraCSS := s.extraCSS
 	s.mu.Unlock()
 
 	// filepath.Dir(file) resolves relative <img src> against the current
 	// document; fileDir scopes the /_img/ URL to the served root. They
 	// differ after /render switches to a file under a subdir of fileDir.
+	// /render stores the symlink-resolved file, so its images only sit
+	// lexically inside fileDirResolved; handleImg accepts either root.
 	body = render.RewriteImgSrc(body, filepath.Dir(file), func(abs string) (string, bool) {
-		return imgURLFor(abs, fileDir)
+		if u, ok := imgURLFor(abs, fileDir); ok {
+			return u, true
+		}
+		return imgURLFor(abs, fileDirResolved)
 	})
 
 	pageHTML := page.BuildPage(page.PageOptions{
