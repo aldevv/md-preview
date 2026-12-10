@@ -21,8 +21,8 @@ type mathInlineNode struct {
 
 var kindMathInline = ast.NewNodeKind("MathInline")
 
-func (n *mathInlineNode) Kind() ast.NodeKind                  { return kindMathInline }
-func (n *mathInlineNode) Dump(source []byte, level int)       { ast.DumpHelper(n, source, level, nil, nil) }
+func (n *mathInlineNode) Kind() ast.NodeKind            { return kindMathInline }
+func (n *mathInlineNode) Dump(source []byte, level int) { ast.DumpHelper(n, source, level, nil, nil) }
 
 type mathBlockNode struct {
 	ast.BaseBlock
@@ -31,8 +31,8 @@ type mathBlockNode struct {
 
 var kindMathBlock = ast.NewNodeKind("MathBlock")
 
-func (n *mathBlockNode) Kind() ast.NodeKind             { return kindMathBlock }
-func (n *mathBlockNode) Dump(source []byte, level int)  { ast.DumpHelper(n, source, level, nil, nil) }
+func (n *mathBlockNode) Kind() ast.NodeKind            { return kindMathBlock }
+func (n *mathBlockNode) Dump(source []byte, level int) { ast.DumpHelper(n, source, level, nil, nil) }
 
 const (
 	mathInline  = false

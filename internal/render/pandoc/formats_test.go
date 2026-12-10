@@ -311,40 +311,40 @@ func TestRender_AllFormats(t *testing.T) {
 		// comes from sample.xlsx-source.csv since pandoc can't write
 		// xlsx).
 		{
-			name: "docx",
-			ext:  ".docx",
+			name:    "docx",
+			ext:     ".docx",
 			binFile: "sample.docx",
-			want: []string{"Sample document", "<strong>bold</strong>"},
+			want:    []string{"Sample document", "<strong>bold</strong>"},
 		},
 		{
-			name: "odt",
-			ext:  ".odt",
+			name:    "odt",
+			ext:     ".odt",
 			binFile: "sample.odt",
-			want: []string{"Sample document", "<strong>bold</strong>"},
+			want:    []string{"Sample document", "<strong>bold</strong>"},
 		},
 		{
-			name: "epub",
-			ext:  ".epub",
+			name:    "epub",
+			ext:     ".epub",
 			binFile: "sample.epub",
-			want: []string{"Sample document"},
+			want:    []string{"Sample document"},
 		},
 		{
-			name: "fb2",
-			ext:  ".fb2",
+			name:    "fb2",
+			ext:     ".fb2",
 			binFile: "sample.fb2",
-			want: []string{"Sample document"},
+			want:    []string{"Sample document"},
 		},
 		{
-			name: "pptx",
-			ext:  ".pptx",
+			name:    "pptx",
+			ext:     ".pptx",
 			binFile: "sample.pptx",
-			want: []string{"Sample document"},
+			want:    []string{"Sample document"},
 		},
 		{
-			name: "xlsx",
-			ext:  ".xlsx",
+			name:    "xlsx",
+			ext:     ".xlsx",
 			binFile: "sample.xlsx",
-			want: []string{"<table", "docx", "binary"},
+			want:    []string{"<table", "docx", "binary"},
 		},
 	}
 
