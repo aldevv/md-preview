@@ -86,11 +86,21 @@ body {
   margin: 0 auto 1em;
   overflow-x: auto;
 }
+#content table {
+  font-size: 0.9em;
+  max-width: calc(100vw - 64px);
+  margin: 0 0 1em;
+  position: relative;
+  left: 50%;
+  transform: translateX(-50%);
+}
 .markdown-body th, .markdown-body td {
   border: 1px solid var(--color-border);
   padding: 6px 13px;
   text-align: left;
 }
+.markdown-body .mdp-nowrap { white-space: nowrap; }
+#content td:not(.mdp-nowrap) { min-width: 14em; }
 .markdown-body th { background: var(--color-bg-code); font-weight: 600; }
 .markdown-body tr:nth-child(even) { background: var(--color-bg-code); }
 .markdown-body hr { border: none; border-top: 1px solid var(--color-border); margin: 1.5em 0; }

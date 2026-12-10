@@ -141,6 +141,10 @@ const vimKeysScriptTemplate = `
         return false;
     }
     document.addEventListener('keydown', (e) => {
+        if ((e.ctrlKey || e.metaKey) && !e.altKey) {
+            const zoomAction = { '=': 'zoom_in', '+': 'zoom_in', '-': 'zoom_out', '_': 'zoom_out', '0': 'zoom_reset' }[e.key];
+            if (zoomAction) { e.preventDefault(); dispatchSingle(zoomAction, e); return; }
+        }
         if (e.ctrlKey || e.metaKey || e.altKey) { clearPending(); return; }
         if (isEditable(e.target)) { clearPending(); return; }
 
@@ -419,6 +423,8 @@ ws.onmessage = (e) => {
             mdpRenderMath();
             if (typeof mermaid !== 'undefined') mermaid.run();
             if (typeof mdpAttachCopyButtons === 'function') mdpAttachCopyButtons();
+            if (typeof mdpFitTables === 'function') mdpFitTables();
+            if (typeof mdpMeasureAutoFont === 'function') mdpMeasureAutoFont();
             cacheEls();
             if (typeof window.mdpSearchClear === 'function') window.mdpSearchClear();
         });
@@ -801,6 +807,31 @@ function mdpAttachCopyButtons() {
 }
 window.mdpAttachCopyButtons = mdpAttachCopyButtons;
 mdpAttachCopyButtons();
+// Short cells (dates, ids, names) wrap at hyphens when a wide table is squeezed; only long prose cells may wrap.
+function mdpFitTables() {
+  document.querySelectorAll('#content th, #content td').forEach((cell) => {
+    if (cell.textContent.trim().length <= 24) cell.classList.add('mdp-nowrap');
+  });
+}
+window.mdpFitTables = mdpFitTables;
+mdpFitTables();
+const MDP_BASE_FONT_PX = 18;
+// Shrink the default text (down to 80%) so wide tables fit; measured at the base size so it stays stable.
+function mdpMeasureAutoFont() {
+  document.body.style.fontSize = MDP_BASE_FONT_PX + 'px';
+  let fit = 1;
+  document.querySelectorAll('#content table').forEach((t) => {
+    if (t.scrollWidth > t.clientWidth) fit = Math.min(fit, t.clientWidth / t.scrollWidth);
+  });
+  document.body.style.fontSize = (MDP_BASE_FONT_PX * Math.max(0.8, fit)) + 'px';
+}
+window.mdpMeasureAutoFont = mdpMeasureAutoFont;
+mdpMeasureAutoFont();
+let mdpResizeTimer;
+window.addEventListener('resize', () => {
+  clearTimeout(mdpResizeTimer);
+  mdpResizeTimer = setTimeout(mdpMeasureAutoFont, 150);
+});
 __VIM_KEYS__
 __SHARED_NAV_SCRIPT__
 __TREE_SCRIPT__
