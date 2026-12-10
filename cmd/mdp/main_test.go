@@ -129,7 +129,7 @@ func TestRun_PrintMode(t *testing.T) {
 }
 
 func TestRun_PrintMode_RewritesLocalImgToFileURL(t *testing.T) {
-	dir := t.TempDir()
+	dir, _ := filepath.EvalSymlinks(t.TempDir())
 	src := filepath.Join(dir, "doc.md")
 	if err := os.WriteFile(src, []byte("![](pic.png)\n![remote](https://example.com/x.png)\n"), 0o644); err != nil {
 		t.Fatal(err)
@@ -235,13 +235,20 @@ func TestRun_TexEntryUsesStaticWalker(t *testing.T) {
 // at <cache>/mdp blocks the download fallback's MkdirAll without needing
 // network access.
 func TestRun_TexEntry_PandocMissing_ReportsError(t *testing.T) {
-	cacheRoot := t.TempDir()
+	tmp := t.TempDir()
+	t.Setenv("PATH", "/nonexistent")
+	t.Setenv("XDG_CACHE_HOME", tmp)
+	t.Setenv("HOME", tmp)
+	cacheRoot, err := os.UserCacheDir()
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := os.MkdirAll(cacheRoot, 0o755); err != nil {
+		t.Fatal(err)
+	}
 	if err := os.WriteFile(filepath.Join(cacheRoot, "mdp"), []byte("block"), 0o600); err != nil {
 		t.Fatal(err)
 	}
-	t.Setenv("PATH", "/nonexistent")
-	t.Setenv("XDG_CACHE_HOME", cacheRoot)
-	t.Setenv("HOME", cacheRoot)
 	pandoc.ResetProbe()
 	t.Cleanup(pandoc.ResetProbe)
 

@@ -36,7 +36,11 @@ func stubCacheDir(t *testing.T) string {
 	tmp := t.TempDir()
 	t.Setenv("XDG_CACHE_HOME", tmp)
 	t.Setenv("HOME", tmp)
-	return tmp
+	root, err := os.UserCacheDir()
+	if err != nil {
+		t.Fatal(err)
+	}
+	return root
 }
 
 func TestEnsure_CacheWinsOverPath(t *testing.T) {

@@ -121,7 +121,7 @@ func TestRenderStaticTree_FileTreeOff_NoEmbed(t *testing.T) {
 }
 
 func TestRenderStaticTree_RewritesImgSrcsPerFile(t *testing.T) {
-	root := t.TempDir()
+	root, _ := filepath.EvalSymlinks(t.TempDir())
 	tmp := t.TempDir()
 	entry := writeMD(t, root, "index.md", "![](pic.png)\n[sub](sub/page.md)\n")
 	sibling := writeMD(t, root, "sub/page.md", "![](inner.png)\n")
@@ -224,7 +224,7 @@ func TestRenderStaticTree_FollowsPandocLinks(t *testing.T) {
 }
 
 func TestRenderStaticTree_NonRenderablePassesThroughAsFileURL(t *testing.T) {
-	root := t.TempDir()
+	root, _ := filepath.EvalSymlinks(t.TempDir())
 	tmp := t.TempDir()
 	a := writeMD(t, root, "a.md", "# A\n[image](logo.png)\n")
 	if err := os.WriteFile(filepath.Join(root, "logo.png"), []byte("fake-png"), 0o600); err != nil {
