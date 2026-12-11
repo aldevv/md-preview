@@ -21,7 +21,7 @@ import (
 // cache. Bumping this invalidates the cache (new versioned dir) but
 // leaves the old install in place; users can `rm -rf ~/.cache/mdp`
 // to reclaim disk.
-const Version = "3.9.0.2"
+const Version = "3.14"
 
 // ErrFormatUnsupported is returned when neither the host pandoc nor
 // the pinned auto-fetch version can read the requested input format.

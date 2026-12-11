@@ -14,6 +14,7 @@ dokuwiki
 endnotexml
 epub
 fb2
+fodt
 gfm
 haddock
 html
